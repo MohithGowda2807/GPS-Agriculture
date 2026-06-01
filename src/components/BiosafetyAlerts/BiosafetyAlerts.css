@@ -1,0 +1,249 @@
+.risk-dashboard-row {
+  align-items: stretch;
+}
+
+.risk-gauge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.risk-gauge-card h2, .risk-breakdown-card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 12px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.gauge-outer-circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.gauge-inner-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--bg-card-solid);
+  border: 6px solid transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.gauge-score-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.gauge-score-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.risk-level-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  max-width: 320px;
+}
+
+/* Breakdown card */
+.risk-breakdown-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+}
+
+.breakdown-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.breakdown-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.breakdown-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.progress-bar-fill.bg-blue { background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); }
+.progress-bar-fill.bg-amber { background: linear-gradient(90deg, var(--accent-amber), var(--accent-orange)); }
+.progress-bar-fill.bg-red { background: linear-gradient(90deg, var(--accent-red), #b91c1c); }
+
+/* Layout with Map & List */
+.biosafety-threat-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.threat-map-card {
+  padding: 12px;
+  overflow: hidden;
+}
+
+.threat-map-card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 12px 12px 8px;
+}
+
+.outbreak-map {
+  width: 100%;
+  height: 450px;
+  border-radius: calc(var(--radius) - 4px);
+  z-index: 1;
+}
+
+/* Alerts Details */
+.alerts-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.alerts-large-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.alert-large-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+.alert-large-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alert-source-tag {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.alert-large-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.alert-distance-indicator {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.alert-distance-indicator strong {
+  color: var(--text-primary);
+}
+
+.alert-large-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.affected-crops-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+}
+
+.crop-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.crop-tag {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.preventive-actions {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.preventive-actions h5 {
+  font-size: 0.8rem;
+  color: var(--accent-green);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.action-checkbox-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-checkbox-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.checkbox-icon {
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.action-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+@media (max-width: 992px) {
+  .biosafety-threat-layout {
+    grid-template-columns: 1fr;
+  }
+}

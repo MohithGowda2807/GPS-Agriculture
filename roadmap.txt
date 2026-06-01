@@ -1,0 +1,537 @@
+# AgriGuard AI: GPS-Powered Smart Agriculture & Biosafety Assistant
+
+A complete roadmap from idea to working prototype.
+
+---
+
+# 1. Problem Statement
+
+Farmers often make decisions based on experience rather than real-time data. This can lead to:
+
+* Crop diseases spreading unnoticed
+* Excessive pesticide use
+* Water wastage
+* Poor crop selection
+* Low yield
+
+The goal is to create a website that uses GPS, weather data, AI models, and biosafety knowledge to provide location-specific farming recommendations.
+
+---
+
+# 2. Project Objectives
+
+The system should help farmers:
+
+✅ Choose suitable crops
+
+✅ Detect diseases early
+
+✅ Receive weather-based advisories
+
+✅ Optimize irrigation
+
+✅ Use fertilizers safely
+
+✅ Receive biosafety alerts
+
+✅ Improve yield
+
+---
+
+# 3. System Architecture
+
+```text
+Farmer
+   |
+   v
+Frontend Website
+   |
+   v
+Backend API
+   |
+   +---- GPS Module
+   |
+   +---- Weather API
+   |
+   +---- Disease Prediction AI
+   |
+   +---- Crop Recommendation AI
+   |
+   +---- Biosafety Alert Engine
+   |
+   +---- Database
+```
+
+---
+
+# 4. Main Modules
+
+## Module 1: GPS Farm Locator
+
+### Purpose
+
+Determine farmer location automatically.
+
+### Features
+
+* Detect latitude and longitude
+* Show farm location on map
+* Store location
+
+### Technologies
+
+* HTML5 Geolocation API
+* Leaflet.js or Google Maps
+
+### Output
+
+```text
+Location:
+Latitude: 12.9716
+Longitude: 77.5946
+
+District: Bangalore Rural
+```
+
+---
+
+## Module 2: Weather Intelligence
+
+### Purpose
+
+Provide weather-based recommendations.
+
+### APIs
+
+* OpenWeatherMap
+* WeatherAPI
+
+### Features
+
+* Temperature
+* Humidity
+* Rainfall forecast
+* Wind speed
+
+### Example
+
+```text
+Rain expected in 24 hrs
+
+Recommendation:
+Delay irrigation.
+```
+
+---
+
+## Module 3: Crop Recommendation System
+
+### Purpose
+
+Recommend crops suitable for the region.
+
+### Inputs
+
+* Soil type
+* Rainfall
+* Temperature
+* pH value
+* NPK values
+
+### Dataset
+
+Popular dataset:
+
+* Crop Recommendation Dataset (Kaggle)
+
+Columns:
+
+```text
+N
+P
+K
+temperature
+humidity
+ph
+rainfall
+label
+```
+
+### ML Algorithm
+
+Start with:
+
+* Random Forest
+
+Later:
+
+* XGBoost
+
+### Output
+
+```text
+Top Recommended Crops
+
+1. Rice
+2. Maize
+3. Groundnut
+```
+
+---
+
+## Module 4: Plant Disease Detection
+
+### Purpose
+
+Farmer uploads a leaf image.
+
+AI predicts disease.
+
+### Dataset
+
+Popular:
+
+PlantVillage Dataset
+
+Contains:
+
+* Healthy leaves
+* Bacterial diseases
+* Fungal diseases
+* Viral diseases
+
+### Model
+
+Phase 1
+
+* MobileNetV2
+
+Phase 2
+
+* EfficientNet
+
+### Workflow
+
+```text
+Upload Image
+      |
+      v
+CNN Model
+      |
+      v
+Disease Prediction
+```
+
+Output:
+
+```text
+Tomato Late Blight
+
+Confidence:
+96%
+
+Suggested Action:
+Use copper fungicide.
+```
+
+---
+
+## Module 5: Biosafety Alert System
+
+This is the EL project's unique part.
+
+### Purpose
+
+Warn farmers about:
+
+* Disease outbreaks
+* Pest infestations
+* Invasive species
+
+### Example
+
+```text
+Alert
+
+Fall Armyworm cases reported
+within 15 km radius.
+```
+
+### Data Sources
+
+* Agricultural department reports
+* ICAR reports
+* Historical datasets
+
+### Risk Score
+
+```text
+Risk =
+Weather Risk +
+Disease Risk +
+Location Risk
+```
+
+Output:
+
+```text
+Biosafety Risk Level
+
+Low
+Medium
+High
+```
+
+---
+
+## Module 6: Smart Irrigation Advisor
+
+### Inputs
+
+* Weather
+* Soil moisture
+* Temperature
+
+### Logic
+
+```python
+if rain_expected:
+    irrigation = "No"
+
+else:
+    irrigation = "Yes"
+```
+
+Output:
+
+```text
+Water Requirement
+
+12 Liters/m²
+```
+
+---
+
+## Module 7: AI Chatbot
+
+### Purpose
+
+Farmer asks questions.
+
+Example:
+
+```text
+My tomato leaves have yellow spots.
+```
+
+Response:
+
+```text
+Possible causes:
+
+1. Early Blight
+2. Nutrient deficiency
+
+Upload image for diagnosis.
+```
+
+### Technologies
+
+* OpenAI API
+* Local LLM
+* RAG
+
+---
+
+# 5. Database Design
+
+## Farmers
+
+```sql
+farmers
+-------
+id
+name
+phone
+location
+```
+
+## Crops
+
+```sql
+crops
+-----
+id
+crop_name
+season
+```
+
+## Disease Records
+
+```sql
+disease_records
+---------------
+id
+farmer_id
+disease_name
+date
+```
+
+## Alerts
+
+```sql
+alerts
+------
+id
+location
+risk_level
+message
+```
+
+---
+
+# 6. AI Components
+
+| Module              | Model          |
+| ------------------- | -------------- |
+| Crop Recommendation | Random Forest  |
+| Disease Detection   | CNN            |
+| Yield Prediction    | Regression     |
+| Biosafety Risk      | Classification |
+| Chatbot             | LLM            |
+
+---
+
+# 7. Technology Stack
+
+## Frontend
+
+* React.js
+* Tailwind CSS
+* Leaflet Maps
+
+## Backend
+
+* FastAPI (recommended)
+* Flask
+
+## Database
+
+* PostgreSQL
+
+## AI
+
+* Python
+* Scikit-Learn
+* TensorFlow
+
+## Deployment
+
+* Docker
+* Render
+* Railway
+* AWS
+
+---
+
+# 8. Development Timeline (8 Weeks)
+
+## Week 1
+
+Research
+
+* Literature survey
+* Dataset collection
+* Requirement analysis
+
+---
+
+## Week 2
+
+Frontend Design
+
+* Login
+* Dashboard
+* Maps
+
+---
+
+## Week 3
+
+Backend APIs
+
+* User APIs
+* Weather APIs
+* GPS integration
+
+---
+
+## Week 4
+
+Crop Recommendation Model
+
+* Data cleaning
+* Training
+* Evaluation
+
+---
+
+## Week 5
+
+Disease Detection Model
+
+* PlantVillage dataset
+* CNN training
+
+---
+
+## Week 6
+
+Biosafety Alert Engine
+
+* Risk scoring
+* Alert generation
+
+---
+
+## Week 7
+
+Chatbot Integration
+
+* AI assistant
+* FAQ system
+
+---
+
+## Week 8
+
+Testing & Deployment
+
+* Bug fixes
+* Documentation
+* Final presentation
+
+---
+
+# Expected Final Outcome
+
+A web platform where a farmer can:
+
+1. Open the website.
+2. Allow GPS access.
+3. Get weather and crop recommendations.
+4. Upload plant images for disease detection.
+5. Receive biosafety alerts.
+6. Ask farming questions through an AI chatbot.
+7. Obtain irrigation and fertilizer recommendations.
+
+### Innovation for Biosafety EL
+
+The strongest research contribution is the **Geo-Spatial Biosafety Risk Prediction System**, which combines:
+
+* GPS location
+* Weather conditions
+* Disease history
+* Crop information
+
+to generate a **real-time biosafety risk score and preventive recommendations**. This feature makes the project more than a farming website—it becomes an intelligent biosafety decision-support system.
