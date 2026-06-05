@@ -15,7 +15,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Sidebar() {
-  const { sidebarOpen, setSidebarOpen } = useApp();
+  const { sidebarOpen, setSidebarOpen, theme, toggleTheme } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -63,6 +63,22 @@ export default function Sidebar() {
           </button>
         ))}
       </nav>
+
+      {/* Theme Toggle */}
+      <div className="theme-toggle-container">
+        <button 
+          className={`theme-toggle-btn ${theme === 'light' ? 'light' : 'dark'}`}
+          onClick={toggleTheme}
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+        >
+          <div className="theme-toggle-slider">
+            <span className="icon sun">☀️</span>
+            <span className="icon moon">🌙</span>
+            <div className="theme-toggle-thumb"></div>
+          </div>
+          {sidebarOpen && <span className="theme-toggle-label">{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>}
+        </button>
+      </div>
 
       {/* Footer */}
       {sidebarOpen && (

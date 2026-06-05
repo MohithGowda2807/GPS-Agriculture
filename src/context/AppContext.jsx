@@ -56,6 +56,12 @@ export function AppProvider({ children }) {
     return saved ? JSON.parse(saved) : [];
   });
   const [alerts, setAlerts] = useState([]);
+  
+  // Theme state
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('agriguard_theme');
+    return savedTheme ? savedTheme : 'dark';
+  });
 
   // Detect GPS location
   const detectLocation = useCallback(() => {
@@ -121,6 +127,20 @@ export function AppProvider({ children }) {
     setDiseaseHistory(prev => [{ ...record, id: Date.now(), date: new Date().toISOString() }, ...prev]);
   }, []);
 
+  // Handle theme changes
+  useEffect(() => {
+    if (theme === 'light') {
+      document.body.classList.add('light-theme');
+    } else {
+      document.body.classList.remove('light-theme');
+    }
+    localStorage.setItem('agriguard_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  }, []);
+
   const value = {
     location,
     setLocation,
@@ -135,6 +155,8 @@ export function AppProvider({ children }) {
     addDiseaseRecord,
     alerts,
     setAlerts,
+    theme,
+    toggleTheme,
     DEMO_WEATHER,
     DEMO_LOCATION
   };
